@@ -1,37 +1,34 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import schoolLogo from './assets/kando.jpg'
+import { useEffect, useState } from 'react'
 import './App.css'
 
 export const App = () => {
-  const [count, setCount] = useState(0)
+  const [adatok, setAdatok] = useState([])
 
+  useEffect(() => {
+    fetch('https://itmp.sulla.hu/users')
+      .then(res => res.ok ? res.json():[])
+      .then(tartalom => setAdatok)
+  }, [])
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-        <a href="https://www.kkszki.hu" target="_blank"><img src={schoolLogo} alt="Iskola logó" width="200" /></a>
+    <div className='container'>
+      <div className='row m-5 p-5 border'>
+        <ListaKomponens elemek = {adatok} />
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          a számláló állása: {count}
-        </button>
-        <p>
-          Módosítsd az <code>src/App.jsx</code>-t és mentsd le, hogy tesztelhesd a HMR-t!
-        </p>
-      </div>
-      <p className="read-the-docs">
-         Kattints a React, a Kandó, vagy a Vite logókra, további információkért!
-      </p>
-    </>
+    </div>
   )
+};
+      
+    
+const ListaKomponens = ({ elemek }) => {
+  <ol>
+    {elemek.map((elem, index) => (
+      <li key={index}>{elem.name} - {elem.email}</li>
+    ))}
+  </ol>
+}
+
+export default App
+
 }
 
 export default App
